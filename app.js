@@ -202,13 +202,16 @@
       tr.innerHTML =
         '<td class="idx">' + (i + 1) + "</td>" +
         '<td><span class="row-star ' + star + '" data-fav="' + esc(e[0]) + '">' + (isFav(e[0]) ? "★" : "☆") + "</span></td>" +
-        '<td class="tname" title="Click for full install guide">' + esc(e[0]) + "</td>" +
+        '<td class="tname" title="Click to open the tool\'s website">' + esc(e[0]) + "</td>" +
         "<td>" + esc(e[1]) + "</td>" +
         '<td><span class="cmd" title="Click to copy">' + esc(e[2]) + "</span></td>" +
         '<td><span class="type-badge type-' + installType(e[2]) + '">' + installType(e[2]).toUpperCase() + "</span></td>" +
         '<td>' + (e[3] ? '<a href="' + esc(e[3]) + '" target="_blank" rel="noopener">open ↗</a>' : "") + "</td>";
       tr.querySelector(".row-star").onclick = ev => { ev.stopPropagation(); toggleFav(e[0], ev.target); };
-      tr.querySelector(".tname").onclick = () => openModal(e);
+      tr.querySelector(".tname").onclick = () => {
+        if (e[3]) window.open(e[3], "_blank", "noopener");
+        else openModal(e);
+      };
       tr.querySelector(".cmd").onclick = ev => { ev.stopPropagation(); copyText(e[2]); };
       tr.onclick = () => {
         if (selectedRow) selectedRow.classList.remove("selected");
@@ -240,7 +243,6 @@
     const g = buildAutoGuide(e[0], e[2]);
     document.getElementById("mTitle").textContent = e[0];
     document.getElementById("mType").textContent = installType(e[2]).toUpperCase() + " install";
-    document.getElementById("mLink").href = e[3] || "#";
     document.getElementById("mDesc").textContent = e[1];
     const steps = document.getElementById("mSteps");
     steps.innerHTML = "";
