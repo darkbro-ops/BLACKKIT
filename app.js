@@ -62,7 +62,6 @@
   const noRes = document.getElementById("noRes");
   const copyBtn = document.getElementById("copyBtn");
   const favBtn = document.getElementById("favBtn");
-  const modal = document.getElementById("modal");
 
   let current = ORDER[0];
   let sortDir = 1;
@@ -210,7 +209,7 @@
       tr.querySelector(".row-star").onclick = ev => { ev.stopPropagation(); toggleFav(e[0], ev.target); };
       tr.querySelector(".tname").onclick = () => {
         if (e[3]) window.open(e[3], "_blank", "noopener");
-        else openModal(e);
+        else copyText(e[2]);
       };
       tr.querySelector(".cmd").onclick = ev => { ev.stopPropagation(); copyText(e[2]); };
       tr.onclick = () => {
@@ -238,44 +237,6 @@
     s("statWeb", "web/binary", (types.web || 0) + (types.binary || 0));
     s("statFav", "favorites", favs.size);
   }
-
-  function openModal(e) {
-    const g = buildAutoGuide(e[0], e[2]);
-    document.getElementById("mTitle").textContent = e[0];
-    document.getElementById("mType").textContent = installType(e[2]).toUpperCase() + " install";
-    document.getElementById("mDesc").textContent = e[1];
-    const steps = document.getElementById("mSteps");
-    steps.innerHTML = "";
-    if (g.prereq && g.prereq.length) {
-      const pre = document.createElement("div");
-      pre.className = "guide-step";
-      pre.innerHTML = "<h3>⚡ Prerequisites</h3><p>" + esc(g.prereq.join(" · ")) + "</p>";
-      steps.appendChild(pre);
-    }
-    (g.steps || []).forEach(st => {
-      const d = document.createElement("div");
-      d.className = "guide-step";
-      d.innerHTML = "<h3>" + esc(st.t) + "</h3><pre title='Click to copy'>" + esc(st.c) + "</pre>" + (st.n ? "<p>" + esc(st.n) + "</p>" : "");
-      d.querySelector("pre").onclick = ev => copyText(ev.target.textContent);
-      steps.appendChild(d);
-    });
-    if (g.verify) {
-      const v = document.createElement("div");
-      v.className = "guide-step";
-      v.innerHTML = "<h3>✔ Verify</h3><p>" + esc(g.verify) + "</p>";
-      steps.appendChild(v);
-    }
-    if (g.extra) {
-      const x = document.createElement("div");
-      x.className = "guide-step";
-      x.innerHTML = "<h3>💡 Pro tip</h3><p>" + esc(g.extra) + "</p>";
-      steps.appendChild(x);
-    }
-    modal.classList.remove("hidden");
-  }
-
-  document.getElementById("mClose").onclick = () => modal.classList.add("hidden");
-  modal.onclick = ev => { if (ev.target === modal) modal.classList.add("hidden"); };
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -321,8 +282,7 @@
   document.addEventListener("keydown", e => {
     if (e.key === "/" && document.activeElement !== searchEl) { e.preventDefault(); searchEl.focus(); }
     if (e.key === "Escape") {
-      if (!modal.classList.contains("hidden")) modal.classList.add("hidden");
-      else if (document.activeElement === searchEl) { searchEl.value = ""; render(); searchEl.blur(); }
+      if (document.activeElement === searchEl) { searchEl.value = ""; render(); searchEl.blur(); }
     }
   });
 
