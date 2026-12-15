@@ -3,60 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLACKKIT — Security Arsenal</title>
+<title>BLACKKIT v2 — Security Arsenal</title>
+<meta name="description" content="BLACKKIT: 3,100+ curated security tools across 31 categories with install guides, global search and APK releases.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="brand">
+<canvas id="matrix"></canvas>
+
+<header id="topbar">
+  <div class="brand" id="brandBtn">
     <span class="logo">◢ BLACKKIT</span>
-    <span class="tag" id="tagline">Security Arsenal</span>
+    <span class="tag">v2 · Security Arsenal</span>
   </div>
   <div class="controls">
-    <input id="search" type="search" placeholder="Search 3000+ tools… ( / )" autocomplete="off">
+    <input id="search" type="search" placeholder="Search all 31 categories… ( / )" autocomplete="off">
     <button id="favBtn" title="Show favorites only">☆ Favorites</button>
-    <button id="copyBtn" title="Copy install command of selected row">⧉ Copy CMD</button>
   </div>
 </header>
 
-<div id="statsBar">
-  <span id="statTools" class="stat"></span>
-  <span id="statCats" class="stat"></span>
-  <span id="statApt" class="stat"></span>
-  <span id="statPip" class="stat"></span>
-  <span id="statGo" class="stat"></span>
-  <span id="statDocker" class="stat"></span>
-  <span id="statWeb" class="stat"></span>
-  <span id="statFav" class="stat"></span>
-</div>
-
-<nav id="tabs"></nav>
-
-<main>
-  <div class="cat-head">
-    <h1 id="catTitle"></h1>
-    <span id="catCount" class="badge"></span>
-    <button id="favToggleCat" class="mini" title="Toggle favorite on selected row">★</button>
-  </div>
-  <p id="catDesc"></p>
-  <div class="table-wrap">
-    <table id="tbl">
-      <thead>
-        <tr>
-          <th style="width:36px">#</th>
-          <th style="width:34px" title="Favorite">★</th>
-          <th style="min-width:180px">Tool / Module</th>
-          <th>Description</th>
-          <th style="min-width:260px">Install / Usage</th>
-          <th style="width:80px">Type</th>
-          <th style="width:70px">Link</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-  <p id="noRes" class="hidden">No results match your search.</p>
-</main>
+<main id="app"></main>
 
 <footer>
   <p>BLACKKIT is a curated, educational index of publicly documented security tools. Use only on systems you are authorized to test.</p>
